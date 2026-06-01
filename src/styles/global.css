@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #FCFBF4;
+  --color-brand-text: #2C2C2C;
+  --color-brand-secondary: #84A98C;
+  --color-brand-secondary-container: #C8DFC0;
+  --color-brand-secondary-dark: #1A3D22;
+  --color-brand-accent: #E76F51;
+  --color-brand-green: #52A675;
+  --color-brand-red: #E76F51;
+  --color-brand-muted: #6B7280;
+  --color-brand-bg-variant: #F0EEE4;
+  
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-brand-bg-variant);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-secondary);
+  border-radius: 8px;
+  border: 2px solid var(--color-brand-bg-variant);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-accent);
+}
+
+/* Custom Glassmorphism utility */
+.glass-panel {
+  background: rgba(252, 251, 244, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(132, 169, 140, 0.15);
+}
+
+.glass-panel-dark {
+  background: rgba(26, 61, 34, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(252, 251, 244, 0.08);
+}
+
+/* Premium shadows & glows */
+.shadow-premium {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02), 
+              0 1px 3px rgba(0, 0, 0, 0.02), 
+              0 0 0 1px rgba(132, 169, 140, 0.08);
+}
+
+.shadow-premium-hover:hover {
+  box-shadow: 0 12px 40px rgba(132, 169, 140, 0.12),
+              0 4px 12px rgba(0, 0, 0, 0.03),
+              0 0 0 1px rgba(132, 169, 140, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Glow effects */
+.glow-spot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Real-looking Google Sheets Simulation Styling */
+.sheets-grid {
+  background-color: #ffffff;
+  border: 1px solid #dcdcdc;
+  font-family: Arial, sans-serif;
+}
+
+.sheets-header-cell {
+  background-color: #f8f9fa;
+  border-right: 1px solid #e0e0e0;
+  border-bottom: 1px solid #c0c0c0;
+  color: #5f6368;
+  font-weight: 500;
+  font-size: 11px;
+  text-align: center;
+  user-select: none;
+}
+
+.sheets-cell {
+  border-right: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 12px;
+  color: #202124;
+}
+
+.sheets-row-num {
+  background-color: #f8f9fa;
+  border-right: 1px solid #c0c0c0;
+  border-bottom: 1px solid #e0e0e0;
+  color: #5f6368;
+  font-size: 10px;
+  text-align: center;
+  user-select: none;
+}
+
+/* Tab animations and active bar indicators */
+.feature-tab-active {
+  background: white;
+  border-color: rgba(132, 169, 140, 0.5);
+  box-shadow: 0 4px 20px rgba(132, 169, 140, 0.1);
+}
+
+/* Custom interactive animation properties */
+.transition-custom {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Motion reveal container class */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+

@@ -1,0 +1,180 @@
+---
+import {
+  ShieldCheck,
+  HardDrive,
+  Sparkles,
+  FileSpreadsheet,
+  ArrowRight,
+} from "lucide-astro";
+---
+
+<section
+  class="relative overflow-hidden py-16 lg:py-24 px-4 md:px-8 max-w-7xl mx-auto"
+>
+  <!-- Glowing Spots -->
+  <div
+    class="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-brand-secondary/15 rounded-full blur-[100px] -z-10 animate-pulse"
+    style="animation-duration: 8s;"
+  >
+  </div>
+  <div
+    class="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-brand-accent/8 rounded-full blur-[120px] -z-10 animate-pulse"
+    style="animation-duration: 6s; animation-delay: 2s;"
+  >
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <!-- Left: Content -->
+    <div
+      class="order-2 lg:order-1 flex flex-col items-start text-left space-y-6 lg:pr-4"
+    >
+      <!-- Headline -->
+      <h1
+        class="hero-el opacity-0 translate-y-4 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-brand-text leading-[1.1] md:max-w-xl lg:max-w-none"
+      >
+        Pencatatan Keuangan Cerdas dengan <span
+          class="text-brand-accent relative inline-block"
+        >
+          CuOne
+          <span
+            class="absolute bottom-1.5 left-0 w-full h-[6px] bg-brand-secondary-container/80 -z-10 rounded"
+          ></span>
+        </span>
+      </h1>
+
+      <!-- Description -->
+      <p
+        class="hero-el opacity-0 translate-y-4 text-brand-muted text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-xl"
+      >
+        Aplikasi Android modern berbasis <strong
+          class="text-brand-text font-semibold">Kotlin + Jetpack Compose</strong
+        >. Catat pengeluaran otomatis via <strong
+          class="text-brand-text font-semibold">Scan Struk (AI + OCR)</strong
+        >, <strong class="text-brand-text font-semibold">Asisten AI Chat</strong
+        >, atau manual. Semua data tersimpan aman langsung di Google Spreadsheet
+        Anda tanpa database server perantara!
+      </p>
+
+      <!-- Key Pillars Cards -->
+      <div
+        class="hero-el opacity-0 translate-y-4 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl py-3"
+      >
+        <div
+          class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-brand-secondary/15 shadow-premium shadow-premium-hover transition-custom"
+        >
+          <div
+            class="p-2.5 rounded-xl bg-emerald-50 text-brand-green border border-emerald-100/50"
+          >
+            <FileSpreadsheet class="w-5 h-5" />
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-brand-text">Google Sheets</h3>
+            <p class="text-[11px] text-brand-muted">Database Pribadi</p>
+          </div>
+        </div>
+        <div
+          class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-brand-secondary/15 shadow-premium shadow-premium-hover transition-custom"
+        >
+          <div
+            class="p-2.5 rounded-xl bg-orange-50 text-brand-accent border border-orange-100/50"
+          >
+            <ShieldCheck class="w-5 h-5" />
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-brand-text">100% Privat</h3>
+            <p class="text-[11px] text-brand-muted">Keamanan Mutlak</p>
+          </div>
+        </div>
+        <div
+          class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-brand-secondary/15 shadow-premium shadow-premium-hover transition-custom"
+        >
+          <div
+            class="p-2.5 rounded-xl bg-sky-50 text-sky-600 border border-sky-100/50"
+          >
+            <HardDrive class="w-5 h-5" />
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-brand-text">Offline-First</h3>
+            <p class="text-[11px] text-brand-muted">Sync Room & Worker</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to Actions -->
+      <div
+        class="hero-el opacity-0 translate-y-4 flex flex-col sm:flex-row gap-4 w-full sm:w-auto pt-2"
+      >
+        <a
+          href="#download"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-brand-accent text-white font-bold hover:bg-brand-accent/95 shadow-lg shadow-premium hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 text-base"
+        >
+          Unduh APK
+          <ArrowRight class="w-5 h-5" />
+        </a>
+        <a
+          href="#fitur"
+          class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white border border-brand-secondary/35 text-brand-text font-bold hover:bg-brand-bg-variant shadow-sm hover:shadow-md transform hover:-translate-y-0.5 transition-all duration-200 text-base"
+        >
+          Pelajari Fitur
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Mockup Screen -->
+    <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
+      <div
+        id="hero-mockup-container"
+        class="relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-none opacity-0 translate-y-6 transition-custom group"
+      >
+        <!-- App screenshot image with native frame (no extra custom frame wrapped around it) -->
+        <img
+          src="/images/feat/hero.png"
+          alt="CuOne Aplikasi Beranda"
+          class="w-full h-auto select-none relative z-10"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { animate } from "motion";
+
+  // Stagger entry animation for hero contents
+  const heroElements = document.querySelectorAll(".hero-el");
+  if (heroElements.length > 0) {
+    animate(
+      Array.from(heroElements) as any,
+      { opacity: [0, 1], y: [20, 0] } as any,
+      {
+        delay: (i: number) => i * 0.08,
+        duration: 0.7,
+        easing: [0.16, 1, 0.3, 1],
+      } as any,
+    );
+  }
+
+  // Animation for the mockup container
+  const mockup = document.getElementById("hero-mockup-container");
+  if (mockup) {
+    animate(
+      mockup as any,
+      { opacity: [0, 1], y: [30, 0] } as any,
+      { delay: 0.3, duration: 0.8, easing: [0.16, 1, 0.3, 1] } as any,
+    );
+  }
+</script>
+
+<style>
+  .animate-float-premium {
+    animation: float-premium 6s ease-in-out infinite;
+  }
+  @keyframes float-premium {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+</style>

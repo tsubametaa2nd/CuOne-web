@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import HeroSection from "../components/HeroSection.astro";
+import FeatureShowcase from "../components/FeatureShowcase.astro";
+import InteractiveSandbox from "../components/InteractiveSandbox.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="CuOne (Cuan) — Aplikasi Pencatatan Keuangan Cerdas">
+	<Navbar />
+	<main class="space-y-24 sm:space-y-36 pb-20">
+		<HeroSection />
+		<FeatureShowcase />
+		<InteractiveSandbox />
+		<HowItWorks />
+	</main>
+	<Footer />
+</Layout>

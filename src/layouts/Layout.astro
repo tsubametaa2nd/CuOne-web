@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { 
+	title = "CuOne (Cuan) — Aplikasi Pencatatan Keuangan Cerdas", 
+	description = "CuOne (Cuan) adalah aplikasi Android berbasis Kotlin + Jetpack Compose untuk pencatatan transaksi cerdas, analitik keuangan, dan integrasi Google Sheets langsung tanpa database server pusat. Dirancang untuk kedaulatan data penuh." 
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/png" href="/images/cuone_splash.png" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- SEO Meta Tags -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="keywords" content="CuOne, Cuan, pencatatan keuangan, aplikasi keuangan, google sheets budget tracker, ocr receipt parser, ai financial assistant" />
+		<meta name="author" content="Alvin Putra & Farhan Rasendriya" />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content="/images/feat/hero.png" />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content="/images/feat/hero.png" />
+
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+	</head>
+	<body class="bg-brand-bg text-brand-text font-sans antialiased min-h-screen selection:bg-brand-accent selection:text-white relative">
+		<!-- Global Ambient Glow Background -->
+		<div class="fixed inset-0 pointer-events-none -z-50 overflow-hidden">
+			<!-- Top Left Glow -->
+			<div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] bg-brand-secondary/8 rounded-full blur-[140px]"></div>
+			<!-- Middle Right Glow -->
+			<div class="absolute top-[30%] -right-[10%] w-[45%] h-[45%] bg-brand-accent/6 rounded-full blur-[120px]"></div>
+			<!-- Bottom Left Glow -->
+			<div class="absolute -bottom-[10%] -left-[10%] w-[55%] h-[55%] bg-brand-secondary-container/10 rounded-full blur-[160px]"></div>
+		</div>
+		<slot />
+	</body>
+</html>

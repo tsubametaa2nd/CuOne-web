@@ -1,0 +1,1508 @@
+---
+import {
+  MessageSquare,
+  ArrowRight,
+  FileSpreadsheet,
+  Sparkles,
+  Play,
+  RotateCcw,
+  Send,
+  Database,
+  LayoutGrid,
+  ChevronDown,
+  Lock,
+  CornerUpLeft,
+  CornerUpRight,
+  Printer,
+  Paintbrush,
+  Bold,
+  Italic,
+  PaintBucket,
+  Grid3X3,
+  AlignLeft,
+  Link,
+  Sigma,
+  Plus,
+  Menu,
+} from "lucide-astro";
+---
+
+<section id="sandbox" class="py-24 px-4 md:px-8 scroll-mt-24">
+  <div id="sandbox-container" class="max-w-7xl mx-auto opacity-0 translate-y-4">
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <h2
+        class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-brand-text"
+      >
+        Simulasi Real-Time <span class="text-brand-accent"
+          >AI & Sheets Sync</span
+        >
+      </h2>
+      <p class="text-brand-muted text-base sm:text-lg">
+        Cobalah ketik transaksi dalam bahasa alami. Lihat bagaimana AI di dalam
+        ponsel memprosesnya menjadi JSON terstruktur, lalu secara otomatis
+        mengirim data ke Google Sheets Anda.
+      </p>
+    </div>
+
+    <!-- Playground Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+      <!-- Left Column: Smartphone App Simulation (Interactive Chat UI) -->
+      <div class="lg:col-span-4 flex flex-col justify-center items-center">
+        <div
+          class="w-full max-w-[300px] xs:max-w-[320px] sm:max-w-[340px] aspect-[9/19] rounded-[36px] sm:rounded-[42px] border-[8px] sm:border-[10px] border-brand-text bg-white shadow-2xl overflow-hidden flex flex-col relative"
+        >
+          <!-- Smartphone Notch/Speaker -->
+          <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-brand-text rounded-b-xl z-30 flex items-center justify-center"
+          >
+            <div class="w-12 h-1 bg-gray-800 rounded-full mb-1"></div>
+            <div
+              class="w-2.5 h-2.5 bg-gray-900 rounded-full ml-2 mb-1 border border-gray-800"
+            >
+            </div>
+          </div>
+
+          <!-- Phone Status Bar -->
+          <div
+            class="bg-brand-bg-variant px-6 pt-7 pb-2 flex justify-between items-center text-[10px] font-semibold text-brand-muted select-none z-20"
+          >
+            <span>20:00</span>
+            <div class="flex items-center gap-1">
+              <span
+                class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"
+              ></span>
+              <span>4G</span>
+              <div
+                class="w-4 h-2 border border-brand-muted rounded-xs p-0.5 flex items-center"
+              >
+                <div class="bg-brand-muted w-2 h-full"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- App Header -->
+          <div
+            class="bg-white border-b border-brand-secondary/15 px-4 py-3 flex items-center justify-between z-20 shadow-sm"
+          >
+            <div class="flex items-center gap-2">
+              <div
+                class="w-8 h-8 rounded-full bg-brand-accent/10 flex items-center justify-center text-brand-accent border border-brand-accent/15"
+              >
+                <MessageSquare class="w-4 h-4" />
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-xs text-brand-text">
+                  CuOne AI Assistant
+                </h4>
+                <p class="text-[9px] text-brand-green flex items-center gap-1">
+                  <span class="w-1 h-1 rounded-full bg-brand-green inline-block"
+                  ></span> Terhubung
+                </p>
+              </div>
+            </div>
+            <button
+              id="reset-sandbox-btn"
+              class="p-1.5 rounded-lg border border-brand-secondary/20 text-brand-muted hover:bg-brand-bg-variant hover:text-brand-accent transition-colors cursor-pointer"
+              title="Reset Percakapan"
+            >
+              <RotateCcw class="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <!-- Chat Screen Container -->
+          <div
+            id="chat-container"
+            class="flex-1 bg-brand-bg/50 p-4 overflow-y-auto space-y-3 flex flex-col text-xs leading-relaxed"
+          >
+            <!-- Bot Message 1 -->
+            <div
+              class="self-start max-w-[85%] bg-white border border-brand-secondary/15 rounded-2xl rounded-tl-xs p-3 shadow-xs"
+            >
+              Halo! Saya Asisten AI CuOne. 🌟
+              <br /><br />
+              Ketik pengeluaran atau pemasukan Anda secara bebas, misalnya:
+              <strong class="text-brand-accent font-semibold"
+                >"beli kopi starbucks 35.000"</strong
+              >. Saya akan mengkategorikannya langsung ke Sheets Anda.
+            </div>
+          </div>
+
+          <!-- Preset Chips Slider inside Phone -->
+          <div class="bg-white border-t border-brand-bg-variant p-2.5">
+            <div
+              class="text-[9px] font-bold text-brand-muted uppercase tracking-wider mb-1.5 px-1"
+            >
+              Contoh Cepat:
+            </div>
+            <div
+              class="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none flex-nowrap whitespace-nowrap"
+            >
+              <button
+                class="preset-btn px-2.5 py-1.5 rounded-lg border border-brand-secondary/15 bg-brand-bg text-[10px] font-semibold text-brand-text hover:bg-brand-secondary-container/40 hover:border-brand-secondary/30 transition-custom shrink-0 cursor-pointer"
+              >
+                beli kopi starbucks 35.000
+              </button>
+              <button
+                class="preset-btn px-2.5 py-1.5 rounded-lg border border-brand-secondary/15 bg-brand-bg text-[10px] font-semibold text-brand-text hover:bg-brand-secondary-container/40 hover:border-brand-secondary/30 transition-custom shrink-0 cursor-pointer"
+              >
+                gaji bulanan masuk 6.500.000
+              </button>
+              <button
+                class="preset-btn px-2.5 py-1.5 rounded-lg border border-brand-secondary/15 bg-brand-bg text-[10px] font-semibold text-brand-text hover:bg-brand-secondary-container/40 hover:border-brand-secondary/30 transition-custom shrink-0 cursor-pointer"
+              >
+                bayar kosan 1.200.000 kemarin
+              </button>
+              <button
+                class="preset-btn px-2.5 py-1.5 rounded-lg border border-brand-secondary/15 bg-brand-bg text-[10px] font-semibold text-brand-text hover:bg-brand-secondary-container/40 hover:border-brand-secondary/30 transition-custom shrink-0 cursor-pointer"
+              >
+                beli bensin pertamax 100rb
+              </button>
+            </div>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div
+            class="bg-white border-t border-brand-secondary/15 p-3 flex gap-2 items-center"
+          >
+            <textarea
+              id="sandbox-input"
+              rows="1"
+              class="flex-1 rounded-xl border border-brand-secondary/20 px-3 py-2 text-[11px] text-brand-text placeholder-brand-muted/70 focus:outline-hidden focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/15 transition-custom bg-brand-bg resize-none max-h-12 scrollbar-none"
+              placeholder="Tulis transaksi..."></textarea>
+            <button
+              id="parse-sandbox-btn"
+              class="w-8 h-8 rounded-full bg-brand-accent hover:bg-brand-accent/95 text-white flex items-center justify-center shadow-md transition-custom cursor-pointer shrink-0"
+            >
+              <Send class="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Column: Glowing Parser Engine (Dev Terminal UI) -->
+      <div
+        class="lg:col-span-3 flex flex-col justify-center items-center gap-6"
+      >
+        <!-- AI Engine Terminal -->
+        <div
+          id="ai-status-card"
+          class="w-full max-w-[280px] rounded-3xl border border-brand-secondary/15 bg-brand-text text-white p-5 shadow-premium space-y-4 relative overflow-hidden transition-all duration-300"
+        >
+          <!-- Terminal Header -->
+          <div
+            class="flex items-center justify-between pb-3 border-b border-white/10 select-none"
+          >
+            <div class="flex items-center gap-1.5">
+              <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-green-500"></div>
+            </div>
+            <span
+              id="ai-badge"
+              class="px-2 py-0.5 rounded bg-white/10 text-white/70 font-mono text-[8px] uppercase tracking-wider"
+              >STANDBY</span
+            >
+          </div>
+
+          <!-- Loading state -->
+          <div
+            id="ai-loading"
+            class="hidden py-8 flex flex-col items-center justify-center gap-3 text-brand-secondary"
+          >
+            <div
+              class="w-6 h-6 rounded-full border-3 border-brand-secondary/20 border-t-brand-accent animate-spin"
+            >
+            </div>
+            <p class="text-[10px] font-mono text-white/60 animate-pulse">
+              ai_parser_executing...
+            </p>
+          </div>
+
+          <!-- Active state -->
+          <div
+            id="ai-result"
+            class="space-y-2.5 font-mono text-[10px] leading-relaxed text-emerald-400 py-1"
+          >
+            <p class="text-white/40">// Parser Engine Console</p>
+            <div
+              class="space-y-1 bg-black/40 p-3 rounded-xl border border-white/5"
+            >
+              <p>
+                <span class="text-pink-400">"tipe"</span>: <span
+                  id="json-tipe"
+                  class="text-white">"-"</span
+                >
+              </p>
+              <p>
+                <span class="text-pink-400">"nominal"</span>: <span
+                  id="json-nominal"
+                  class="text-white">0</span
+                >
+              </p>
+              <p>
+                <span class="text-pink-400">"kategori"</span>: <span
+                  id="json-kategori"
+                  class="text-white">"-"</span
+                >
+              </p>
+              <p>
+                <span class="text-pink-400">"catatan"</span>: <span
+                  id="json-catatan"
+                  class="text-white">"-"</span
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connecting Line Right (Desktop) -->
+        <div
+          id="sync-arrow-container"
+          class="hidden lg:flex flex-col items-center select-none w-full"
+        >
+          <div
+            class="flex items-center justify-center gap-1.5 text-brand-accent animate-bounce"
+          >
+            <Database class="w-4 h-4" />
+            <ArrowRight class="w-4 h-4" />
+          </div>
+          <span
+            class="text-[9px] font-bold tracking-widest uppercase mt-1 text-brand-accent animate-pulse"
+            >SINKRONISASI SHEETS</span
+          >
+        </div>
+
+        <!-- Connecting Line Down (Mobile) -->
+        <div
+          class="flex lg:hidden flex-col items-center select-none w-full py-2"
+        >
+          <div
+            class="flex flex-col items-center justify-center gap-1 text-brand-accent animate-bounce"
+          >
+            <Database class="w-4 h-4" />
+            <ChevronDown class="w-4 h-4" />
+          </div>
+          <span
+            class="text-[9px] font-bold tracking-widest uppercase mt-1 text-brand-accent animate-pulse"
+            >SINKRONISASI SHEETS</span
+          >
+        </div>
+      </div>
+
+      <!-- Right Column: Desktop Browser Google Sheets Mockup + Category Tracker -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <!-- Google Sheets Browser Window Mockup -->
+        <div
+          id="sheets-mockup-card"
+          class="w-full flex-1 flex flex-col rounded-3xl border border-brand-secondary/20 bg-white shadow-premium overflow-hidden hover:border-brand-secondary/35 transition-custom"
+        >
+          <!-- 0. Google Sheets Mobile App Header -->
+          <div
+            class="sm:hidden bg-[#107c41] px-4 py-3 flex items-center justify-between text-white select-none shrink-0"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-bold cursor-pointer">✓</span>
+              <span class="font-bold text-xs font-sans tracking-wide">CuOne_Budget_Tracker</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-bold text-white/80">
+              <span class="cursor-pointer">↺</span>
+              <span class="cursor-pointer">↻</span>
+              <span class="cursor-pointer">👤+</span>
+            </div>
+          </div>
+
+          <!-- 1. Browser Chrome / Window Header -->
+          <div
+            class="hidden sm:flex bg-brand-bg-variant px-4 py-2.5 items-center justify-between border-b border-brand-secondary/15 select-none shrink-0"
+          >
+            <div class="flex items-center gap-2">
+              <!-- Window control dots -->
+              <div class="flex gap-1.5 mr-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56] inline-block"
+                ></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] inline-block"
+                ></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f] inline-block"
+                ></span>
+              </div>
+              <!-- Browser Tab -->
+              <div
+                class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-t-xl border-t border-x border-brand-secondary/15 text-[10px] text-brand-text font-semibold shadow-xs"
+              >
+                <FileSpreadsheet class="w-3.5 h-3.5 text-[#107c41]" />
+                <span class="truncate max-w-[100px] sm:max-w-[125px]"
+                  >CuOne_Budget_Tracker</span
+                >
+              </div>
+            </div>
+            <!-- Browser Address Bar -->
+            <div
+              class="hidden sm:flex flex-1 max-w-[280px] md:max-w-[320px] mx-4 bg-white/70 border border-brand-secondary/15 rounded-full px-3 py-0.5 text-[9px] text-brand-muted items-center gap-1.5 shadow-xs"
+            >
+              <span class="text-emerald-500">🔒</span>
+              <span class="truncate"
+                >docs.google.com/spreadsheets/d/1cuone-budget...</span
+              >
+            </div>
+            <div class="w-4 sm:w-12"></div>
+          </div>
+
+          <!-- Mobile Formula Bar -->
+          <div class="sm:hidden bg-white border-b border-gray-200 px-4 py-2 flex items-center gap-2 text-xs select-none">
+            <span class="text-gray-400 font-serif italic font-bold">fx</span>
+            <input
+              id="sheets-formula-val-mob"
+              type="text"
+              class="flex-1 bg-gray-50 border border-gray-100 rounded-lg px-2.5 py-1 font-mono text-[10px] text-gray-800 focus:outline-hidden"
+              value="=7500000"
+              readonly
+            />
+          </div>
+
+          <!-- 2. Google Sheets Editor Title & Action bar -->
+          <div
+            class="hidden sm:flex bg-white border-b border-gray-100 px-4 py-2 flex-col gap-1 select-none shrink-0"
+          >
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <!-- Green Sheets Icon -->
+                <div
+                  class="text-[#107c41] bg-emerald-50 p-1.5 rounded-lg border border-emerald-100/50"
+                >
+                  <FileSpreadsheet class="w-5 h-5" />
+                </div>
+                <div>
+                  <!-- Title and drive tag -->
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="font-bold text-xs sm:text-sm text-brand-text font-sans"
+                      >CuOne_Budget_Tracker</span
+                    >
+                    <span
+                      class="text-[8px] px-1 rounded-sm bg-brand-bg-variant text-brand-muted border border-brand-secondary/10"
+                      >Di Simpan di Drive</span
+                    >
+                  </div>
+                  <!-- Menu Bar items -->
+                  <div
+                    class="flex gap-2.5 text-[10px] text-brand-muted font-normal mt-0.5"
+                  >
+                    <span
+                      class="hover:text-brand-text cursor-pointer transition-colors"
+                      >File</span
+                    >
+                    <span
+                      class="hover:text-brand-text cursor-pointer transition-colors"
+                      >Edit</span
+                    >
+                    <span
+                      class="hover:text-brand-text cursor-pointer transition-colors"
+                      >Tampilan</span
+                    >
+                    <span
+                      class="hover:text-brand-text cursor-pointer transition-colors"
+                      >Sisipkan</span
+                    >
+                    <span
+                      class="hover:text-brand-text cursor-pointer transition-colors"
+                      >Format</span
+                    >
+                    <span
+                      class="hover:text-brand-text cursor-pointer transition-colors"
+                      >Data</span
+                    >
+                    <span
+                      class="hover:text-brand-text cursor-pointer transition-colors"
+                      >Alat</span
+                    >
+                    <span
+                      class="hover:text-brand-text cursor-pointer transition-colors"
+                      >Ekstensi</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Share Button -->
+              <div class="flex items-center gap-2">
+                <button
+                  class="bg-[#c2e7ff] hover:bg-[#b0dbf7] text-[#001d35] font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 text-[10px] transition-colors cursor-pointer border border-[#a8d3f0] shadow-sm"
+                >
+                  <Lock class="w-3 h-3" />
+                  <span>Bagikan</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Google Sheets Format Toolbar -->
+          <div
+            class="hidden sm:flex bg-[#f0f4f9] border-b border-gray-200 px-3 py-1 items-center gap-1 overflow-x-auto select-none shrink-0 scrollbar-none"
+          >
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Undo"><CornerUpLeft class="w-3 h-3" /></button
+            >
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Redo"><CornerUpRight class="w-3 h-3" /></button
+            >
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Print"><Printer class="w-3 h-3" /></button
+            >
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Paint Format"><Paintbrush class="w-3 h-3" /></button
+            >
+            <div class="w-[1px] h-3.5 bg-gray-300 mx-1"></div>
+            <span
+              class="px-1.5 py-0.5 rounded hover:bg-gray-200 text-[9px] text-gray-600 font-semibold cursor-pointer"
+              >100%</span
+            >
+            <div class="w-[1px] h-3.5 bg-gray-300 mx-1"></div>
+            <span
+              class="px-1.5 py-0.5 rounded hover:bg-gray-200 text-[9px] text-gray-600 font-semibold cursor-pointer"
+              >Rp</span
+            >
+            <span
+              class="px-1.5 py-0.5 rounded hover:bg-gray-200 text-[9px] text-gray-600 font-semibold cursor-pointer"
+              >%</span
+            >
+            <span
+              class="px-1.5 py-0.5 rounded hover:bg-gray-200 text-[9px] text-gray-600 font-semibold cursor-pointer"
+              >.00</span
+            >
+            <div class="w-[1px] h-3.5 bg-gray-300 mx-1"></div>
+            <div
+              class="flex items-center gap-0.5 px-1.5 py-0.5 rounded hover:bg-gray-200 text-[9px] text-gray-600 font-semibold cursor-pointer"
+            >
+              <span>Arial</span>
+              <ChevronDown class="w-2.5 h-2.5 text-gray-500" />
+            </div>
+            <div class="w-[1px] h-3.5 bg-gray-300 mx-1"></div>
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Bold"><Bold class="w-3 h-3" /></button
+            >
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Italic"><Italic class="w-3 h-3" /></button
+            >
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Fill Color"><PaintBucket class="w-3 h-3" /></button
+            >
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Borders"><Grid3X3 class="w-3 h-3" /></button
+            >
+            <div class="w-[1px] h-3.5 bg-gray-300 mx-1"></div>
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Align"><AlignLeft class="w-3 h-3" /></button
+            >
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Insert Link"><Link class="w-3 h-3" /></button
+            >
+            <button
+              class="p-1 rounded hover:bg-gray-200 text-gray-500 cursor-pointer"
+              title="Functions"><Sigma class="w-3 h-3" /></button
+            >
+          </div>
+
+          <!-- 4. Formula Bar -->
+          <div
+            class="hidden sm:flex bg-white border-b border-gray-200 px-2 py-1 items-center gap-1 select-none shrink-0"
+          >
+            <div
+              id="sheets-formula-cell"
+              class="w-9 px-1 py-0.5 border border-gray-100 rounded text-center font-mono text-[9px] text-gray-600 bg-gray-50/50"
+            >
+              D2
+            </div>
+            <div class="w-[1px] h-4 bg-gray-200 mx-1"></div>
+            <div
+              class="flex items-center text-gray-400 font-medium text-[10px] px-1 select-none"
+            >
+              <span class="hover:text-red-500 cursor-pointer px-1">✕</span>
+              <span class="hover:text-emerald-500 cursor-pointer px-1">✓</span>
+              <span class="text-gray-400 italic px-1 font-serif select-none"
+                >fx</span
+              >
+            </div>
+            <input
+              id="sheets-formula-val"
+              type="text"
+              class="flex-1 bg-transparent px-2 py-0.5 border-none focus:outline-hidden font-mono text-[10px] text-gray-800"
+              value="=7500000"
+              readonly
+            />
+          </div>
+
+          <!-- Mobile scroll indicator -->
+          <div class="sm:hidden bg-[#f0f4f9] px-4 py-2 border-b border-gray-200 flex items-center justify-between text-[9px] text-brand-muted select-none">
+            <span class="flex items-center gap-1.5 font-semibold">
+              <span class="inline-block animate-pulse text-brand-accent">➔</span>
+              <span>Geser tabel ke samping untuk melihat kolom nominal</span>
+            </span>
+          </div>
+
+          <!-- 5. Spreadsheet Grid area -->
+          <div
+            class="flex-1 overflow-auto bg-gray-50 sheets-scroll min-h-[220px]"
+          >
+            <table
+              class="w-full border-collapse bg-white font-sans text-[10px] sm:text-[11px] text-gray-700 min-w-[340px] sm:min-w-[420px]"
+            >
+              <thead>
+                <tr class="bg-[#f8f9fa] select-none text-center sheets-sticky-header-1">
+                  <th
+                    class="w-8 border-r border-b border-gray-200 bg-[#f8f9fa] py-1 text-[9px] text-gray-400 font-normal"
+                  ></th>
+                  <th
+                    class="border-r border-b border-gray-200 px-2 py-1 font-normal text-gray-500 w-16 sm:w-24"
+                    >A</th
+                  >
+                  <th
+                    class="border-r border-b border-gray-200 px-2 py-1 font-normal text-gray-500 w-20 sm:w-24"
+                    >B</th
+                  >
+                  <th
+                    class="border-r border-b border-gray-200 px-2 py-1 font-normal text-gray-500"
+                    >C</th
+                  >
+                  <th
+                    class="border-r border-b border-gray-200 px-2 py-1 font-normal text-gray-500 w-24 sm:w-28"
+                    >D</th
+                  >
+                </tr>
+                <tr
+                  class="bg-[#f8f9fa] text-center font-bold text-gray-700 select-none sheets-sticky-header-2"
+                >
+                  <td
+                    class="border-r border-b border-gray-300 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 font-normal"
+                    >1</td
+                  >
+                  <td class="border-r border-b border-gray-300 px-3 py-1"
+                    >Tanggal</td
+                  >
+                  <td class="border-r border-b border-gray-300 px-3 py-1"
+                    >Kategori</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-300 px-3 py-1 text-left"
+                    >Catatan</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-300 px-3 py-1 text-right"
+                    >Nominal</td
+                  >
+                </tr>
+              </thead>
+              <tbody id="sheets-table-body">
+                <!-- Row 2 -->
+                <tr
+                  class="hover:bg-gray-50/50 transition-colors"
+                  data-row-idx="2"
+                >
+                  <td
+                    class="border-r border-b border-gray-200 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 sheets-row-index"
+                    >2</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-gray-400 text-center"
+                    >31 Mei</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-center"
+                  >
+                    <span
+                      class="px-1.5 py-0.5 rounded-full bg-[#e6f4ea] text-[#137333] border border-[#ceead6] text-[9px] font-bold"
+                      >Gaji</span
+                    >
+                  </td>
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-left"
+                    >Gaji Bulanan</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-right text-[#137333] font-semibold sheets-amount-cell sheets-active-cell"
+                    >+ Rp 7.500.000</td
+                  >
+                </tr>
+                <!-- Row 3 -->
+                <tr
+                  class="hover:bg-gray-50/50 transition-colors"
+                  data-row-idx="3"
+                >
+                  <td
+                    class="border-r border-b border-gray-200 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 sheets-row-index"
+                    >3</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-gray-400 text-center"
+                    >31 Mei</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-center"
+                  >
+                    <span
+                      class="px-1.5 py-0.5 rounded-full bg-[#fce8e6] text-[#c5221f] border border-[#fad2cf] text-[9px] font-bold"
+                      >Makanan</span
+                    >
+                  </td>
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-left"
+                    >Makan Siang Nasi Padang</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-right text-[#c5221f] font-semibold sheets-amount-cell"
+                    >- Rp 28.000</td
+                  >
+                </tr>
+                <!-- Row 4 -->
+                <tr
+                  class="hover:bg-gray-50/50 transition-colors"
+                  data-row-idx="4"
+                >
+                  <td
+                    class="border-r border-b border-gray-200 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 sheets-row-index"
+                    >4</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-gray-400 text-center"
+                    >30 Mei</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-center"
+                  >
+                    <span
+                      class="px-1.5 py-0.5 rounded-full bg-[#fef7e0] text-[#b06000] border border-[#feebc8] text-[9px] font-bold"
+                      >Transportasi</span
+                    >
+                  </td>
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-left"
+                    >Ojek Online</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-right text-[#b06000] font-semibold sheets-amount-cell"
+                    >- Rp 15.000</td
+                  >
+                </tr>
+                <!-- Row 5 -->
+                <tr
+                  class="hover:bg-gray-50/50 transition-colors"
+                  data-row-idx="5"
+                >
+                  <td
+                    class="border-r border-b border-gray-200 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 sheets-row-index"
+                    >5</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-gray-400 text-center"
+                    >30 Mei</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-center"
+                  >
+                    <span
+                      class="px-1.5 py-0.5 rounded-full bg-[#e8f0fe] text-[#1a73e8] border border-[#d2e3fc] text-[9px] font-bold"
+                      >Tagihan</span
+                    >
+                  </td>
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-left"
+                    >Bayar Kosan</td
+                  >
+                  <td
+                    class="border-r border-b border-gray-100 px-3 py-1 text-right text-[#c5221f] font-semibold sheets-amount-cell"
+                    >- Rp 1.200.000</td
+                  >
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 6. Google Sheets Tab controls (Footer) -->
+          <div
+            class="bg-brand-bg-variant border-t border-gray-200 px-3 py-1.5 flex items-center justify-between text-brand-muted text-[10px] select-none shrink-0 font-sans"
+          >
+            <div class="flex items-center gap-1">
+              <button
+                class="p-1 rounded hover:bg-gray-200 text-brand-muted cursor-pointer"
+                title="Add sheet"><Plus class="w-3 h-3" /></button
+              >
+              <button
+                class="p-1 rounded hover:bg-gray-200 text-brand-muted cursor-pointer"
+                title="All sheets"><Menu class="w-3 h-3" /></button
+              >
+              <div class="w-[1px] h-3.5 bg-gray-300 mx-1"></div>
+              <!-- Active Sheet tab -->
+              <div
+                class="flex items-center gap-1 bg-white border-t-2 border-t-[#137333] px-3.5 py-1 border-x border-gray-200 font-semibold text-brand-text relative shadow-xs"
+              >
+                <span>Transaksi</span>
+                <ChevronDown class="w-2 h-2 text-gray-400" />
+              </div>
+            </div>
+            <div
+              class="text-[9px] font-mono text-emerald-500 font-semibold flex items-center gap-1.5"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+              ></span>
+              Terhubung & Aman
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Budget Dashboard summary card -->
+        <div
+          class="bg-white rounded-3xl border border-brand-secondary/20 p-5 shadow-premium space-y-4"
+        >
+          <div class="flex justify-between items-center select-none">
+            <span
+              class="text-[10px] font-bold text-brand-muted uppercase tracking-wider flex items-center gap-1.5"
+            >
+              <LayoutGrid class="w-4 h-4 text-brand-secondary" />
+              Alokasi Budget & Saldo
+            </span>
+            <span
+              id="sheets-balance"
+              class="font-bold text-brand-green bg-emerald-50 px-2.5 py-1 border border-emerald-100 rounded-lg text-xs"
+            >
+              Saldo: Rp 6.257.000
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-5 gap-y-3.5 text-xs">
+            <!-- Budget Makanan -->
+            <div class="space-y-1">
+              <div class="flex justify-between font-semibold">
+                <span class="text-brand-text">Makanan</span>
+                <span id="bar-val-makanan" class="text-brand-accent"
+                  >Rp 28.000</span
+                >
+              </div>
+              <div
+                class="w-full h-1.5 bg-brand-bg-variant rounded-full overflow-hidden"
+              >
+                <div
+                  id="bar-makanan"
+                  class="h-full bg-brand-accent rounded-full transition-all duration-500"
+                  style="width: 5.6%"
+                >
+                </div>
+              </div>
+            </div>
+
+            <!-- Budget Transportasi -->
+            <div class="space-y-1">
+              <div class="flex justify-between font-semibold">
+                <span class="text-brand-text">Transportasi</span>
+                <span id="bar-val-transport" class="text-brand-accent"
+                  >Rp 15.000</span
+                >
+              </div>
+              <div
+                class="w-full h-1.5 bg-brand-bg-variant rounded-full overflow-hidden"
+              >
+                <div
+                  id="bar-transport"
+                  class="h-full bg-brand-accent rounded-full transition-all duration-500"
+                  style="width: 3%"
+                >
+                </div>
+              </div>
+            </div>
+
+            <!-- Budget Tagihan -->
+            <div class="space-y-1">
+              <div class="flex justify-between font-semibold">
+                <span class="text-brand-text">Tagihan</span>
+                <span id="bar-val-tagihan" class="text-brand-accent">Rp 1.200.000</span>
+              </div>
+              <div
+                class="w-full h-1.5 bg-brand-bg-variant rounded-full overflow-hidden"
+              >
+                <div
+                  id="bar-tagihan"
+                  class="h-full bg-brand-accent rounded-full transition-all duration-500"
+                  style="width: 60%"
+                >
+                </div>
+              </div>
+            </div>
+
+            <!-- Pendapatan Gaji -->
+            <div class="space-y-1">
+              <div class="flex justify-between font-semibold">
+                <span class="text-brand-text">Gaji/Pemasukan</span>
+                <span id="bar-val-gaji" class="text-brand-green"
+                  >Rp 7.500.000</span
+                >
+              </div>
+              <div
+                class="w-full h-1.5 bg-brand-bg-variant rounded-full overflow-hidden"
+              >
+                <div
+                  id="bar-gaji"
+                  class="h-full bg-brand-green rounded-full transition-all duration-500"
+                  style="width: 75%"
+                >
+                </div>
+              </div>
+            </div>
+
+            <!-- Budget Belanja -->
+            <div class="space-y-1">
+              <div class="flex justify-between font-semibold">
+                <span class="text-brand-text">Belanja</span>
+                <span id="bar-val-belanja" class="text-brand-accent">Rp 0</span>
+              </div>
+              <div
+                class="w-full h-1.5 bg-brand-bg-variant rounded-full overflow-hidden"
+              >
+                <div
+                  id="bar-belanja"
+                  class="h-full bg-brand-accent rounded-full transition-all duration-500"
+                  style="width: 0%"
+                >
+                </div>
+              </div>
+            </div>
+
+            <!-- Budget Lain-Lain -->
+            <div class="space-y-1">
+              <div class="flex justify-between font-semibold">
+                <span class="text-brand-text">Lain-lain</span>
+                <span id="bar-val-lain" class="text-brand-accent">Rp 0</span>
+              </div>
+              <div
+                class="w-full h-1.5 bg-brand-bg-variant rounded-full overflow-hidden"
+              >
+                <div
+                  id="bar-lain"
+                  class="h-full bg-brand-accent rounded-full transition-all duration-500"
+                  style="width: 0%"
+                >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { animate, inView } from "motion";
+
+  // UI Element Selectors
+  const inputEl = document.getElementById(
+    "sandbox-input",
+  ) as HTMLTextAreaElement;
+  const parseBtn = document.getElementById(
+    "parse-sandbox-btn",
+  ) as HTMLButtonElement;
+  const resetBtn = document.getElementById(
+    "reset-sandbox-btn",
+  ) as HTMLButtonElement;
+  const presetBtns = document.querySelectorAll(".preset-btn");
+  const chatContainer = document.getElementById("chat-container");
+
+  const aiLoading = document.getElementById("ai-loading");
+  const aiResult = document.getElementById("ai-result");
+  const aiBadge = document.getElementById("ai-badge");
+  const aiStatusCard = document.getElementById("ai-status-card");
+  const syncArrowContainer = document.getElementById("sync-arrow-container");
+
+  // JSON elements
+  const jsonTipe = document.getElementById("json-tipe");
+  const jsonNominal = document.getElementById("json-nominal");
+  const jsonKategori = document.getElementById("json-kategori");
+  const jsonCatatan = document.getElementById("json-catatan");
+
+  // Sheets elements
+  const tableBody = document.getElementById("sheets-table-body");
+  const balanceEl = document.getElementById("sheets-balance");
+
+  // Spend Meters
+  const barMakanan = document.getElementById("bar-makanan");
+  const barValMakanan = document.getElementById("bar-val-makanan");
+  const barTransport = document.getElementById("bar-transport");
+  const barValTransport = document.getElementById("bar-val-transport");
+  const barTagihan = document.getElementById("bar-tagihan");
+  const barValTagihan = document.getElementById("bar-val-tagihan");
+  const barGaji = document.getElementById("bar-gaji");
+  const barValGaji = document.getElementById("bar-val-gaji");
+  const barBelanja = document.getElementById("bar-belanja");
+  const barValBelanja = document.getElementById("bar-val-belanja");
+  const barLain = document.getElementById("bar-lain");
+  const barValLain = document.getElementById("bar-val-lain");
+
+  // State variables
+  let currentBalance = 6257000;
+  let totalMakanan = 28000;
+  let totalTransport = 15000;
+  let totalTagihan = 1200000;
+  let totalGaji = 7500000;
+  let totalBelanja = 0;
+  let totalLain = 0;
+
+  // Add click listener to preset chips
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const text = (e.target as HTMLButtonElement).innerText.trim();
+      if (inputEl) {
+        inputEl.value = text;
+      }
+    });
+  });
+
+  // Re-index spreadsheet rows A2, A3... A10
+  function reindexRows() {
+    const rows = document.querySelectorAll("#sheets-table-body tr");
+    rows.forEach((row, idx) => {
+      const idxCell = row.querySelector(".sheets-row-index");
+      if (idxCell) {
+        idxCell.textContent = String(idx + 2);
+      }
+    });
+  }
+
+  // Update visual budget meters
+  function updateBudgetMeters(category: string, amount: number, type: string) {
+    if (type === "INCOME") {
+      totalGaji += amount;
+      if (barValGaji)
+        barValGaji.innerText = `Rp ${totalGaji.toLocaleString("id-ID")}`;
+      const pct = Math.min((totalGaji / 10000000) * 100, 100);
+      if (barGaji) barGaji.style.width = `${pct}%`;
+    } else {
+      if (category === "Makanan") {
+        totalMakanan += amount;
+        if (barValMakanan)
+          barValMakanan.innerText = `Rp ${totalMakanan.toLocaleString("id-ID")}`;
+        const pct = Math.min((totalMakanan / 500000) * 100, 100);
+        if (barMakanan) barMakanan.style.width = `${pct}%`;
+      } else if (category === "Transportasi") {
+        totalTransport += amount;
+        if (barValTransport)
+          barValTransport.innerText = `Rp ${totalTransport.toLocaleString("id-ID")}`;
+        const pct = Math.min((totalTransport / 500000) * 100, 100);
+        if (barTransport) barTransport.style.width = `${pct}%`;
+      } else if (category === "Tagihan") {
+        totalTagihan += amount;
+        if (barValTagihan)
+          barValTagihan.innerText = `Rp ${totalTagihan.toLocaleString("id-ID")}`;
+        const pct = Math.min((totalTagihan / 2000000) * 100, 100);
+        if (barTagihan) barTagihan.style.width = `${pct}%`;
+      } else if (category === "Belanja") {
+        totalBelanja += amount;
+        if (barValBelanja)
+          barValBelanja.innerText = `Rp ${totalBelanja.toLocaleString("id-ID")}`;
+        const pct = Math.min((totalBelanja / 1000000) * 100, 100);
+        if (barBelanja) barBelanja.style.width = `${pct}%`;
+      } else {
+        totalLain += amount;
+        if (barValLain)
+          barValLain.innerText = `Rp ${totalLain.toLocaleString("id-ID")}`;
+        const pct = Math.min((totalLain / 500000) * 100, 100);
+        if (barLain) barLain.style.width = `${pct}%`;
+      }
+    }
+  }
+
+  // Chat message rendering helpers
+  function addChatMessage(message: string, isUser: boolean) {
+    if (!chatContainer) return;
+    const msgDiv = document.createElement("div");
+    msgDiv.className = isUser
+      ? "self-end max-w-[85%] bg-brand-accent text-white rounded-2xl rounded-tr-xs p-3 shadow-xs font-semibold"
+      : "self-start max-w-[85%] bg-white border border-brand-secondary/15 rounded-2xl rounded-tl-xs p-3 shadow-xs";
+    msgDiv.innerHTML = message;
+    chatContainer.appendChild(msgDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+
+    animate(
+      msgDiv as any,
+      { opacity: [0, 1], y: [10, 0] } as any,
+      { duration: 0.3 } as any,
+    );
+    return msgDiv;
+  }
+
+  // Simulated logic to parse natural text to finance transaction
+  function parseText(text: string) {
+    const textLower = text.toLowerCase();
+
+    // 1. Tipe (INCOME / EXPENSE)
+    let type = "EXPENSE";
+    if (
+      textLower.includes("gaji") ||
+      textLower.includes("bonus") ||
+      textLower.includes("masuk") ||
+      textLower.includes("dapat") ||
+      textLower.includes("piutang") ||
+      textLower.includes("transfer dari")
+    ) {
+      type = "INCOME";
+    }
+
+    // 2. Kategori
+    let category = "Lain-lain";
+    if (
+      textLower.includes("kopi") ||
+      textLower.includes("makan") ||
+      textLower.includes("starbucks") ||
+      textLower.includes("padang") ||
+      textLower.includes("bakso") ||
+      textLower.includes("cemilan")
+    ) {
+      category = "Makanan";
+    } else if (
+      textLower.includes("bensin") ||
+      textLower.includes("pertamax") ||
+      textLower.includes("ojek") ||
+      textLower.includes("gojek") ||
+      textLower.includes("grab") ||
+      textLower.includes("mrt") ||
+      textLower.includes("bus")
+    ) {
+      category = "Transportasi";
+    } else if (
+      textLower.includes("kos") ||
+      textLower.includes("kontrakan") ||
+      textLower.includes("listrik") ||
+      textLower.includes("wifi") ||
+      textLower.includes("air")
+    ) {
+      category = "Tagihan";
+    } else if (
+      textLower.includes("gaji") ||
+      textLower.includes("bonus") ||
+      textLower.includes("gajian")
+    ) {
+      category = "Gaji";
+    } else if (
+      textLower.includes("belanja") ||
+      textLower.includes("baju") ||
+      textLower.includes("sepatu") ||
+      textLower.includes("tokopedia") ||
+      textLower.includes("shopee")
+    ) {
+      category = "Belanja";
+    }
+
+    // 3. Nominal Parser (Simple regex extraction)
+    let amount = 0;
+    const cleanText = textLower.replace(/[.,]/g, ""); // strip dots and commas for parsing
+    const rbMatch = cleanText.match(/(\d+)\s*(rb|ribu)/);
+    const jtMatch = cleanText.match(/(\d+)\s*(jt|juta)/);
+    const rawNumberMatch = cleanText.match(/\b\d+\b/);
+
+    if (rbMatch) {
+      amount = parseInt(rbMatch[1]) * 1000;
+    } else if (jtMatch) {
+      amount = parseInt(jtMatch[1]) * 1000000;
+    } else if (rawNumberMatch) {
+      const numbers = cleanText.match(/\d+/g) || [];
+      const numbersInt = numbers.map((n) => parseInt(n));
+      amount = Math.max(...numbersInt, 0);
+    }
+
+    // 4. Catatan
+    let note = text.trim();
+    note = note
+      .replace(/\b(\d+)\s*(rb|ribu|jt|juta)?\b/gi, "")
+      .replace(/[.,]/g, "")
+      .trim();
+    if (note.length === 0) {
+      note = type === "INCOME" ? "Pendapatan Tambahan" : "Pengeluaran";
+    }
+    note = note.charAt(0).toUpperCase() + note.slice(1);
+
+    return { type, amount, category, note };
+  }
+
+  // Parse button action
+  parseBtn?.addEventListener("click", () => {
+    const text = inputEl?.value.trim();
+    if (!text) return;
+
+    // Reset textarea input
+    inputEl.value = "";
+
+    // Add User Message to Chat Simulator
+    addChatMessage(text, true);
+
+    // Show dynamic loading bubble for AI response
+    setTimeout(() => {
+      const loadingBubble = addChatMessage(
+        '<div class="flex items-center gap-1 py-1"><span class="w-1.5 h-1.5 rounded-full bg-brand-muted animate-bounce" style="animation-delay: 0s"></span><span class="w-1.5 h-1.5 rounded-full bg-brand-muted animate-bounce" style="animation-delay: 0.15s"></span><span class="w-1.5 h-1.5 rounded-full bg-brand-muted animate-bounce" style="animation-delay: 0.3s"></span></div>',
+        false,
+      );
+
+      // Show console parsing loading state
+      if (aiLoading) aiLoading.classList.remove("hidden");
+      if (aiResult) aiResult.classList.add("hidden");
+      if (aiBadge) {
+        aiBadge.innerText = "EXECUTING";
+        aiBadge.className =
+          "px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[8px] uppercase tracking-wider animate-pulse";
+      }
+      if (aiStatusCard) {
+        aiStatusCard.classList.add(
+          "border-brand-accent",
+          "ring-2",
+          "ring-brand-accent/20",
+        );
+      }
+
+      setTimeout(() => {
+        // Parse data
+        const parsed = parseText(text);
+
+        // Delete Loading bubble
+        if (loadingBubble) loadingBubble.remove();
+
+        // Populate Chat Bot explanation response
+        const formattedAmount = parsed.amount.toLocaleString("id-ID");
+        const botReply =
+          parsed.type === "INCOME"
+            ? `Mendeteksi pemasukan <strong class="text-brand-green">Rp ${formattedAmount}</strong> pada kategori <strong>${parsed.category}</strong>. Menyinkronkan ke Google Sheets...`
+            : `Mendeteksi pengeluaran <strong class="text-brand-accent">Rp ${formattedAmount}</strong> pada kategori <strong>${parsed.category}</strong>. Menyinkronkan ke Google Sheets...`;
+
+        addChatMessage(botReply, false);
+
+        // Populate JSON Console UI
+        if (jsonTipe) jsonTipe.innerText = `"${parsed.type}"`;
+        if (jsonNominal)
+          jsonNominal.innerText = parsed.amount.toLocaleString("id-ID");
+        if (jsonKategori) jsonKategori.innerText = `"${parsed.category}"`;
+        if (jsonCatatan) jsonCatatan.innerText = `"${parsed.note}"`;
+
+        // Hide console loading
+        if (aiLoading) aiLoading.classList.add("hidden");
+        if (aiResult) aiResult.classList.remove("hidden");
+        if (aiBadge) {
+          aiBadge.innerText = "SUCCESS";
+          aiBadge.className =
+            "px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[8px] uppercase tracking-wider";
+        }
+
+        // Show synchronization arrow
+        if (syncArrowContainer) {
+          syncArrowContainer.classList.remove("hidden");
+          animate(
+            syncArrowContainer as any,
+            { opacity: [0, 1], scale: [0.9, 1] } as any,
+            { duration: 0.3 } as any,
+          );
+        }
+
+        // Add to Sheets visual spreadsheet
+        setTimeout(() => {
+          // Clear active class from any existing cell
+          const activeCell = document.querySelector(".sheets-active-cell");
+          if (activeCell) {
+            activeCell.classList.remove("sheets-active-cell");
+          }
+
+          const row = document.createElement("tr");
+          row.className = "hover:bg-gray-50/50 transition-colors opacity-0";
+          row.setAttribute("data-row-idx", "2");
+
+          const catColors: Record<string, string> = {
+            Gaji: "bg-[#e6f4ea] text-[#137333] border-[#ceead6]",
+            Makanan: "bg-[#fce8e6] text-[#c5221f] border-[#fad2cf]",
+            Transportasi: "bg-[#fef7e0] text-[#b06000] border-[#feebc8]",
+            Tagihan: "bg-[#e8f0fe] text-[#1a73e8] border-[#d2e3fc]",
+            Belanja: "bg-[#f3e8fd] text-[#8631d4] border-[#ebd4fc]",
+            "Lain-lain": "bg-[#f1f3f4] text-[#3c4043] border-[#dadce0]",
+          };
+          const colorClass =
+            catColors[parsed.category] ||
+            "bg-[#f1f3f4] text-[#3c4043] border-[#dadce0]";
+
+          const displayAmount =
+            (parsed.type === "INCOME" ? "+" : "-") +
+            " Rp " +
+            parsed.amount.toLocaleString("id-ID");
+          const colorAmount =
+            parsed.type === "INCOME" ? "text-emerald-600" : "text-[#c5221f]";
+
+          row.innerHTML = `
+            <td class="border-r border-b border-gray-200 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 sheets-row-index">2</td>
+            <td class="border-r border-b border-gray-100 px-3 py-1 text-gray-400 text-center">Hari ini</td>
+            <td class="border-r border-b border-gray-100 px-3 py-1 text-center">
+              <span class="px-1.5 py-0.5 rounded-full border text-[9px] font-bold ${colorClass}">${parsed.category}</span>
+            </td>
+            <td class="border-r border-b border-gray-100 px-3 py-1 text-left">${parsed.note}</td>
+            <td class="border-r border-b border-gray-100 px-3 py-1 text-right font-semibold sheets-amount-cell sheets-active-cell ${colorAmount}">${displayAmount}</td>
+          `;
+
+          // Insert at the top of tbody
+          if (tableBody) {
+            tableBody.insertBefore(row, tableBody.firstChild);
+            reindexRows();
+
+            // Animate new row appearance
+            animate(
+              row as any,
+              { opacity: [0, 1], y: [-10, 0] } as any,
+              { duration: 0.4, easing: "ease-out" } as any,
+            );
+          }
+
+          // Update formula bar values
+          const formulaCellEl = document.getElementById("sheets-formula-cell");
+          const formulaValEl = document.getElementById("sheets-formula-val") as HTMLInputElement;
+          const formulaValMobEl = document.getElementById("sheets-formula-val-mob") as HTMLInputElement;
+          const formulaVal = (parsed.type === "INCOME" ? "=" : "=-") + parsed.amount;
+          if (formulaCellEl) {
+            formulaCellEl.innerText = "D2";
+          }
+          if (formulaValEl) {
+            formulaValEl.value = formulaVal;
+          }
+          if (formulaValMobEl) {
+            formulaValMobEl.value = formulaVal;
+          }
+
+          // Update allocation budget progress meters
+          updateBudgetMeters(parsed.category, parsed.amount, parsed.type);
+
+          // Update total sheets balance
+          if (parsed.type === "INCOME") {
+            currentBalance += parsed.amount;
+          } else {
+            currentBalance -= parsed.amount;
+          }
+
+          if (balanceEl) {
+            balanceEl.innerText = `Saldo: Rp ${currentBalance.toLocaleString("id-ID")}`;
+            balanceEl.className =
+              currentBalance >= 0
+                ? "font-bold text-brand-green bg-emerald-50 px-2.5 py-1 border border-emerald-100 rounded-lg text-xs"
+                : "font-bold text-brand-red bg-red-50 px-2.5 py-1 border border-red-100 rounded-lg text-xs";
+          }
+
+          // Highlight sheets card briefly
+          const sheetsCard = document.getElementById("sheets-mockup-card");
+          if (sheetsCard) {
+            sheetsCard.classList.add("ring-2", "ring-emerald-400/50");
+            setTimeout(() => {
+              sheetsCard.classList.remove("ring-2", "ring-emerald-400/50");
+            }, 800);
+          }
+
+          // Hide arrow container after a delay
+          setTimeout(() => {
+            if (syncArrowContainer) {
+              animate(
+                syncArrowContainer as any,
+                { opacity: 0 } as any,
+                { duration: 0.3 } as any,
+              ).then(() => {
+                syncArrowContainer.classList.add("hidden");
+              });
+            }
+          }, 1200);
+        }, 700);
+      }, 850);
+    }, 150);
+  });
+
+  // Reset button action
+  resetBtn?.addEventListener("click", () => {
+    if (inputEl) inputEl.value = "";
+    if (jsonTipe) jsonTipe.innerText = `"-"`;
+    if (jsonNominal) jsonNominal.innerText = "0";
+    if (jsonKategori) jsonKategori.innerText = `"-"`;
+    if (jsonCatatan) jsonCatatan.innerText = `"-"`;
+
+    // Clear Chat Container
+    if (chatContainer) {
+      chatContainer.innerHTML = `
+        <div class="self-start max-w-[85%] bg-white border border-brand-secondary/15 rounded-2xl rounded-tl-xs p-3 shadow-xs animate-fade-in">
+          Halo! Saya Asisten AI CuOne. 🌟
+          <br/><br/>
+          Ketik pengeluaran atau pemasukan Anda secara bebas, misalnya: 
+          <strong class="text-brand-accent font-semibold">"beli kopi starbucks 35.000"</strong>. Saya akan mengkategorikannya langsung ke Sheets Anda.
+        </div>
+      `;
+    }
+
+    if (aiBadge) {
+      aiBadge.innerText = "STANDBY";
+      aiBadge.className =
+        "px-2 py-0.5 rounded bg-white/10 text-white/70 font-mono text-[8px] uppercase tracking-wider";
+    }
+    if (aiStatusCard) {
+      aiStatusCard.className =
+        "w-full max-w-[280px] rounded-3xl border border-brand-secondary/15 bg-brand-text text-white p-5 shadow-premium space-y-4 relative overflow-hidden transition-all duration-300";
+    }
+    if (syncArrowContainer) {
+      syncArrowContainer.classList.add("hidden");
+    }
+
+    // Reset Table
+    if (tableBody) {
+      tableBody.innerHTML = `
+        <tr class="hover:bg-gray-50/50 transition-colors" data-row-idx="2">
+          <td class="border-r border-b border-gray-200 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 sheets-row-index">2</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-gray-400 text-center">31 Mei</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-center">
+            <span class="px-1.5 py-0.5 rounded-full bg-[#e6f4ea] text-[#137333] border border-[#ceead6] text-[9px] font-bold">Gaji</span>
+          </td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-left">Gaji Bulanan</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-right text-[#137333] font-semibold sheets-amount-cell sheets-active-cell">+ Rp 7.500.000</td>
+        </tr>
+        <tr class="hover:bg-gray-50/50 transition-colors" data-row-idx="3">
+          <td class="border-r border-b border-gray-200 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 sheets-row-index">3</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-gray-400 text-center">31 Mei</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-center">
+            <span class="px-1.5 py-0.5 rounded-full bg-[#fce8e6] text-[#c5221f] border border-[#fad2cf] text-[9px] font-bold">Makanan</span>
+          </td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-left">Makan Siang Nasi Padang</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-right text-[#c5221f] font-semibold sheets-amount-cell">- Rp 28.000</td>
+        </tr>
+        <tr class="hover:bg-gray-50/50 transition-colors" data-row-idx="4">
+          <td class="border-r border-b border-gray-200 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 sheets-row-index">4</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-gray-400 text-center">30 Mei</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-center">
+            <span class="px-1.5 py-0.5 rounded-full bg-[#fef7e0] text-[#b06000] border border-[#feebc8] text-[9px] font-bold">Transportasi</span>
+          </td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-left">Ojek Online</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-right text-[#b06000] font-semibold sheets-amount-cell">- Rp 15.000</td>
+        </tr>
+        <tr class="hover:bg-gray-50/50 transition-colors" data-row-idx="5">
+          <td class="border-r border-b border-gray-200 bg-[#f8f9fa] text-[9px] text-gray-400 text-center py-1 sheets-row-index">5</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-gray-400 text-center">30 Mei</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-center">
+            <span class="px-1.5 py-0.5 rounded-full bg-[#e8f0fe] text-[#1a73e8] border border-[#d2e3fc] text-[9px] font-bold">Tagihan</span>
+          </td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-left">Bayar Kosan</td>
+          <td class="border-r border-b border-gray-100 px-3 py-1 text-right text-[#c5221f] font-semibold sheets-amount-cell">- Rp 1.200.000</td>
+        </tr>
+      `;
+    }
+
+    // Reset Formula Bar
+    const formulaCellEl = document.getElementById("sheets-formula-cell");
+    const formulaValEl = document.getElementById(
+      "sheets-formula-val",
+    ) as HTMLInputElement;
+    if (formulaCellEl) formulaCellEl.innerText = "D2";
+    if (formulaValEl) formulaValEl.value = "=7500000";
+
+    // Reset State Variables
+    currentBalance = 6257000;
+    totalMakanan = 28000;
+    totalTransport = 15000;
+    totalTagihan = 1200000;
+    totalGaji = 7500000;
+    totalBelanja = 0;
+    totalLain = 0;
+
+    const formulaValMobEl = document.getElementById("sheets-formula-val-mob") as HTMLInputElement;
+    if (formulaValMobEl) formulaValMobEl.value = "=7500000";
+
+    // Reset HTML meters
+    if (balanceEl) {
+      balanceEl.innerText = `Saldo: Rp 6.257.000`;
+      balanceEl.className =
+        "font-bold text-brand-green bg-emerald-50 px-2.5 py-1 border border-emerald-100 rounded-lg text-xs";
+    }
+
+    if (barValMakanan) barValMakanan.innerText = `Rp 28.000`;
+    if (barMakanan) barMakanan.style.width = "5.6%";
+    if (barValTransport) barValTransport.innerText = `Rp 15.000`;
+    if (barTransport) barTransport.style.width = "3%";
+    if (barValTagihan) barValTagihan.innerText = `Rp 1.200.000`;
+    if (barTagihan) barTagihan.style.width = "60%";
+    if (barValGaji) barValGaji.innerText = `Rp 7.500.000`;
+    if (barGaji) barGaji.style.width = "75%";
+    if (barValBelanja) barValBelanja.innerText = `Rp 0`;
+    if (barBelanja) barBelanja.style.width = "0%";
+    if (barValLain) barValLain.innerText = `Rp 0`;
+    if (barLain) barLain.style.width = "0%";
+  });
+
+  // Scroll inView entrance animation
+  inView("#sandbox", () => {
+    const el = document.getElementById("sandbox-container");
+    if (el) {
+      animate(
+        el as any,
+        { opacity: [0, 1], y: [30, 0] } as any,
+        { duration: 0.7, easing: [0.16, 1, 0.3, 1] } as any,
+      );
+    }
+  });
+</script>
+
+<style>
+  /* Sheets scrollbar styling */
+  .sheets-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .sheets-scroll::-webkit-scrollbar-track {
+    background: #f1f3f4;
+  }
+  .sheets-scroll::-webkit-scrollbar-thumb {
+    background: #dadce0;
+    border-radius: 3px;
+  }
+  .sheets-scroll::-webkit-scrollbar-thumb:hover {
+    background: #bdc1c6;
+  }
+
+  /* Sticky headers */
+  .sheets-sticky-header-1 th {
+    position: sticky;
+    top: 0;
+    z-index: 21;
+    background-color: #f8f9fa !important;
+  }
+  .sheets-sticky-header-2 td {
+    position: sticky;
+    top: 19px;
+    z-index: 21;
+    background-color: #f8f9fa !important;
+    border-bottom: 2px solid #bdc1c6 !important; /* Thick frozen row divider line */
+  }
+
+  /* Sheets Active Cell Outline styling */
+  .sheets-active-cell {
+    position: relative;
+    outline: 2px solid #137333 !important;
+    outline-offset: -2px;
+    z-index: 10;
+    background-color: #e8f0fe !important;
+  }
+  .sheets-active-cell::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    width: 6px;
+    height: 6px;
+    background-color: #137333;
+    border: 1px solid white;
+    z-index: 20;
+  }
+
+  /* Sheets grid formatting rules */
+  .sheets-amount-cell {
+    font-variant-numeric: tabular-nums;
+  }
+</style>
